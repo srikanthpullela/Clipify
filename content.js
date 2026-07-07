@@ -4,6 +4,10 @@
 // the first copy after the worker goes idle.
 
 (function () {
+  // Guard against double injection (manifest + programmatic injection on install).
+  if (window.__clipifyInjected) return;
+  window.__clipifyInjected = true;
+
   const STORAGE_KEY = 'clipboard_history';
   const SETTINGS_KEY = 'ch_settings';
   const MAX_ITEMS = 100;

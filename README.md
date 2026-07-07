@@ -4,7 +4,7 @@
 
 ## Features
 
-- **Auto-capture** — saves copied/cut text from any webpage automatically (can be turned off in Settings)
+- **Auto-capture** — saves text you copy from anywhere: any webpage, `chrome://` pages, PDFs, even other apps while Chrome is running (can be turned off in Settings)
 - **Settings** — toggle auto-capture on/off; when off, use the ➕ button to save the clipboard manually
 - **Modern UI** — clean card layout, smooth animations, micro-interactions
 - **Light & dark mode** — auto-detects your system theme, toggle any time
@@ -35,8 +35,9 @@
 ```
 ClipboardHistory/
 ├── manifest.json        # MV3 manifest
-├── background.js        # service worker (stores incoming copies)
-├── content.js           # captures copy/cut events on pages
+├── background.js        # service worker (offscreen doc lifecycle, stores clips)
+├── offscreen.html/.js   # offscreen document that monitors the clipboard
+├── content.js           # captures copy/cut events on pages (instant capture)
 ├── lib/storage.js       # storage + dedupe + type detection helpers
 ├── popup/
 │   ├── popup.html

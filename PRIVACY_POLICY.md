@@ -24,11 +24,12 @@ All data is stored **locally on your device** using your browser's built-in stor
 ## Permissions and how they are used
 
 - **storage** — to save your clipboard history locally so it persists across browser sessions.
-- **clipboardRead** — used only when you click the "Add current clipboard" button, to read the current clipboard text and add it to your history. Clipify does **not** poll or monitor your clipboard in the background.
+- **clipboardRead** — used by the auto-capture feature to detect new clipboard text while your browser is running, and by the "Add current clipboard" button. Clipboard contents are only ever saved to your local history — never transmitted anywhere. You can turn auto-capture off in Settings, after which the clipboard is only read when you click the "Add current clipboard" button.
 - **clipboardWrite** — to copy a saved item back to your clipboard when you click it.
-- **Host access to web pages** — a content script listens for your copy/cut actions on web pages so it can save the copied text to your local history. It does **not** read, collect, or transmit any other page content.
+- **offscreen** — to run the clipboard auto-capture monitor while the browser is open.
+- **scripting / host access to web pages** — a content script listens for your copy/cut actions on web pages so copies are saved instantly. It does **not** read, collect, or transmit any other page content.
 
-Clipify only saves text that **you** copy. It does not monitor your clipboard in the background and does not read page content beyond the text you copy.
+Clipify only saves clipboard text to your device. Nothing is read from pages beyond the text you copy, and nothing ever leaves your computer.
 
 ## Your control
 
